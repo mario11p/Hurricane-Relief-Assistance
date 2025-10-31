@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamaica Hurricane Melissa Relief - Damage Reporting & Assistance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --warning: #f9ab00;
+            --danger: #ea4335;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+            --jamaica-green: #009B3A;
+            --jamaica-gold: #FED100;
+            --jamaica-black: #000000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .app {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .header {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, var(--jamaica-green) 0%, var(--jamaica-gold) 100%);
+            color: var(--jamaica-black);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--jamaica-black) 0%, var(--jamaica-green) 33%, var(--jamaica-gold) 66%, var(--jamaica-black) 100%);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .alert-banner {
+            background: var(--warning);
+            color: var(--dark);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h2 {
+            color: var(--jamaica-green);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e3f2fd;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            margin: 1rem 0 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--jamaica-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #007a2f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+        }
+
+        .btn-warning:hover {
+            background: #e6a000;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #d33426;
+        }
+
+        .btn-gold {
+            background: var(--jamaica-gold);
+            color: var(--jamaica-black);
+        }
+
+        .btn-gold:hover {
+            background: #e6b800;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--jamaica-green);
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        .report-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--jamaica-green);
+        }
+
+        .report-item.priority-high {
+            border-left-color: var(--danger);
+            background: #ffeaea;
+        }
+
+        .report-item.priority-medium {
+            border-left-color: var(--warning);
+            background: #fff4e0;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-title {
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .report-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background: var(--jamaica-green);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .badge-warning {
+            background: var(--warning);
+        }
+
+        .badge-danger {
+            background: var(--danger);
+        }
+
+        .badge-gold {
+            background: var(--jamaica-gold);
+            color: var(--jamaica-black);
+        }
+
+        .status-bar {
+            display: flex;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .status-submitted {
+            background: var(--gray);
+            width: 25%;
+        }
+
+        .status-under-review {
+            background: var(--warning);
+            width: 25%;
+        }
+
+        .status-assistance-dispatched {
+            background: var(--jamaica-gold);
+            width: 25%;
+        }
+
+        .status-resolved {
+            background: var(--jamaica-green);
+            width: 25%;
+        }
+
+        .status-active {
+            background: var(--jamaica-green);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--jamaica-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .priority-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .priority-high {
+            background: var(--danger);
+        }
+
+        .priority-medium {
+            background: var(--warning);
+        }
+
+        .priority-low {
+            background: var(--jamaica-green);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            color: var(--gray);
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        .assistance-needed {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .assistance-tag {
+            background: #e3f2fd;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .resource-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            border-left: 4px solid var(--jamaica-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1><i class="fas fa-hurricane"></i> Jamaica Hurricane Melissa Relief</h1>
+            <p>Damage Reporting & Assistance Tracking System</p>
+        </header>
+
+        <div class="alert-banner">
+            <i class="fas fa-exclamation-triangle fa-2x"></i>
+            <div>
+                <strong>Emergency Alert:</strong> Hurricane Melissa has caused widespread damage across Jamaica. Report damage and request assistance using this system.
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">2,347</div>
+                <div class="stat-label">Damage Reports Filed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1,892</div>
+                <div class="stat-label">Assistance Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">756</div>
+                <div class="stat-label">Requests In Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">421</div>
+                <div class="stat-label">Requests Completed</div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Left Column -->
+            <div>
+                <!-- Report Damage Card -->
+                <div class="card">
+                    <h2><i class="fas fa-house-damage"></i> Report Damage & Request Assistance</h2>
+                    <p>Submit details about hurricane damage to your property and request assistance.</p>
+                    
+                    <form id="damageReportForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactInfo">Contact Information *</label>
+                            <input type="text" id="contactInfo" placeholder="Phone number or email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="parish">Parish *</label>
+                            <select id="parish" required>
+                                <option value="">Select Parish</option>
+                                <option value="Kingston">Kingston</option>
+                                <option value="St. Andrew">St. Andrew</option>
+                                <option value="St. Catherine">St. Catherine</option>
+                                <option value="Clarendon">Clarendon</option>
+                                <option value="Manchester">Manchester</option>
+                                <option value="St. Elizabeth">St. Elizabeth</option>
+                                <option value="Westmoreland">Westmoreland</option>
+                                <option value="Hanover">Hanover</option>
+                                <option value="St. James">St. James</option>
+                                <option value="Trelawny">Trelawny</option>
+                                <option value="St. Ann">St. Ann</option>
+                                <option value="St. Mary">St. Mary</option>
+                                <option value="Portland">Portland</option>
+                                <option value="St. Thomas">St. Thomas</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Full Address *</label>
+                            <input type="text" id="address" placeholder="Street address, community" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="damageType">Type of Damage *</label>
+                            <select id="damageType" required>
+                                <option value="">Select Damage Type</option>
+                                <option value="roof">Roof Damage</option>
+                                <option value="flooding">Flooding</option>
+                                <option value="structural">Structural Damage</option>
+                                <option value="tree">Tree Fallen on Property</option>
+                                <option value="utility">Utility Damage (Power/Water)</option>
+                                <option value="road">Road Blocked/Access Issues</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="damageDescription">Damage Description *</label>
+                            <textarea id="damageDescription" placeholder="Please describe the damage in detail" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assistanceNeeded">Assistance Needed *</label>
+                            <select id="assistanceNeeded" required>
+                                <option value="">Select Assistance Type</option>
+                                <option value="emergency-shelter">Emergency Shelter</option>
+                                <option value="food-water">Food & Water</option>
+                                <option value="medical">Medical Assistance</option>
+                                <option value="repairs">Structural Repairs</option>
+                                <option value="debris-removal">Debris Removal</option>
+                                <option value="temporary-housing">Temporary Housing</option>
+                                <option value="other">Other Assistance</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priority">Priority Level *</label>
+                            <select id="priority" required>
+                                <option value="">Select Priority</option>
+                                <option value="high">High - Immediate danger to life/property</option>
+                                <option value="medium">Medium - Significant damage, needs attention soon</option>
+                                <option value="low">Low - Minor damage, can wait</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="additionalInfo">Additional Information</label>
+                            <textarea id="additionalInfo" placeholder="Any other important details"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-warning">Clear Form</button>
+                            <button type="submit" class="btn">Submit Report</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- My Reports Card -->
+                <div class="card">
+                    <h2><i class="fas fa-clipboard-list"></i> My Reports & Status</h2>
+                    <p>Track the status of your submitted damage reports.</p>
+                    
+                    <div class="status-bar">
+                        <div class="status-submitted"></div>
+                        <div class="status-under-review"></div>
+                        <div class="status-assistance-dispatched"></div>
+                        <div class="status-resolved"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--gray);">
+                        <span>Submitted</span>
+                        <span>Under Review</span>
+                        <span>Assistance Dispatched</span>
+                        <span>Resolved</span>
+                    </div>
+                    
+                    <div id="reportsList">
+                        <div class="report-item priority-high">
+                            <div class="report-header">
+                                <div class="report-title">Roof Damage - Emergency Shelter Needed</div>
+                                <span class="badge badge-danger">High Priority</span>
+                            </div>
+                            <div class="report-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> Kingston</span>
+                                <span><i class="fas fa-calendar"></i> Oct 12, 2023</span>
+                            </div>
+                            <p>Significant roof damage from fallen tree. Family needs emergency shelter immediately.</p>
+                            <div class="assistance-needed">
+                                <div class="assistance-tag"><i class="fas fa-home"></i> Emergency Shelter</div>
+                                <div class="assistance-tag"><i class="fas fa-tools"></i> Structural Repairs</div>
+                            </div>
+                            <div style="margin-top: 0.5rem;">
+                                <span class="badge badge-warning">Under Review</span>
+                            </div>
+                        </div>
+                        
+                        <div class="report-item priority-medium">
+                            <div class="report-header">
+                                <div class="report-title">Flooding in Home</div>
+                                <span class="badge badge-warning">Medium Priority</span>
+                            </div>
+                            <div class="report-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> St. Andrew</span>
+                                <span><i class="fas fa-calendar"></i> Oct 11, 2023</span>
+                            </div>
+                            <p>First floor flooded, water damage to furniture and appliances.</p>
+                            <div class="assistance-needed">
+                                <div class="assistance-tag"><i class="fas fa-tools"></i> Structural Repairs</div>
+                                <div class="assistance-tag"><i class="fas fa-broom"></i> Debris Removal</div>
+                            </div>
+                            <div style="margin-top: 0.5rem;">
+                                <span class="badge badge-gold">Assistance Dispatched</span>
+                            </div>
+                        </div>
+                        
+                        <div class="report-item">
+                            <div class="report-header">
+                                <div class="report-title">Fallen Tree Blocking Driveway</div>
+                                <span class="badge">Low Priority</span>
+                            </div>
+                            <div class="report-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> St. Catherine</span>
+                                <span><i class="fas fa-calendar"></i> Oct 10, 2023</span>
+                            </div>
+                            <p>Large tree fell during storm, blocking vehicle access to property.</p>
+                            <div class="assistance-needed">
+                                <div class="assistance-tag"><i class="fas fa-broom"></i> Debris Removal</div>
+                            </div>
+                            <div style="margin-top: 0.5rem;">
+                                <span class="badge">Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-sync-alt"></i> Refresh Status
+                    </button>
+                </div>
+
+                <!-- Assistance Resources Card -->
+                <div class="card">
+                    <h2><i class="fas fa-hands-helping"></i> Assistance Resources</h2>
+                    <p>Critical resources available for hurricane relief.</p>
+                    
+                    <h3 style="margin-top: 1.5rem;">Emergency Contacts</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <p><strong>Office of Disaster Preparedness & Emergency Management (ODPEM)</strong></p>
+                            <p><i class="fas fa-phone"></i> 876-906-9674-5 | 876-754-9077-8</p>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <p><strong>Ministry of Local Government & Community Development</strong></p>
+                            <p><i class="fas fa-phone"></i> 876-754-0982</p>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <p><strong>Jamaica Red Cross</strong></p>
+                            <p><i class="fas fa-phone"></i> 876-984-7860</p>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <p><strong>Emergency Services</strong></p>
+                            <p><i class="fas fa-phone"></i> 119</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 1.5rem;">Relief Centers</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <p><strong>National Arena, Kingston</strong></p>
+                            <p><i class="fas fa-map-marker-alt"></i> Independence Park, Kingston</p>
+                            <p><i class="fas fa-clock"></i> Open 24/7</p>
+                        </div>
+                        
+                        <div class="resource-item">
+                            <p><strong>Montego Bay Convention Centre</strong></p>
+                            <p><i class="fas fa-map-marker-alt"></i> Rose Hall, Montego Bay</p>
+                            <p><i class="fas fa-clock"></i> Open 6 AM - 10 PM</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-gold" style="margin-top: 1rem; width: 100%;">
+                        <i class="fas fa-download"></i> Download Resource Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Jamaica Hurricane Melissa Relief &copy; 2023 | Official damage reporting system in partnership with Government of Jamaica</p>
+            <p style="margin-top: 0.5rem;">
+                <i class="fas fa-exclamation-circle"></i> For life-threatening emergencies, please call 119 immediately.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Form submission handling
+        document.getElementById('damageReportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const parish = document.getElementById('parish').value;
+            const damageType = document.getElementById('damageType').value;
+            const priority = document.getElementById('priority').value;
+            
+            // In a real app, this would send data to a server
+            // For demo, we'll just show an alert
+            alert(`Thank you, ${fullName}! Your damage report from ${parish} has been submitted. \n\nA relief team will contact you soon. Priority: ${priority.toUpperCase()}`);
+            
+            // Reset form
+            document.getElementById('damageReportForm').reset();
+            
+            // In a real app, we would update the reports list
+            console.log('Damage report submitted:', {
+                fullName,
+                parish,
+                damageType,
+                priority
+            });
+        });
+
+        // Update stats with random increases (for demo purposes)
+        function updateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const current = parseInt(stat.textContent.replace(/,/g, ''));
+                const increase = Math.floor(Math.random() * 10) + 1;
+                stat.textContent = (current + increase).toLocaleString();
+            });
+        }
+
+        // Update stats every 30 seconds to simulate new reports
+        setInterval(updateStats, 30000);
+
+        // Add sample report when page loads (for demo)
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would typically load user's existing reports from a server
+            console.log('Page loaded - would fetch user reports from server');
+        });
+    </script>
+</body>
+</html>
